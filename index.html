@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试用例等级评定工具 (模块化)</title>
+    <!-- 引入分离的样式文件 -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入配置 -->
+    <script src="config.js" defer></script>
+    <!-- 引入主逻辑 -->
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>测试用例等级评定工具</h1>
+            <p class="subtitle">勾选特征快速评定，支持通用与高德导航两种标准模式</p>
+            <!-- 模式切换开关 -->
+            <div class="mode-switcher">
+                <label>评定标准模式：</label>
+                <select id="standardMode">
+                    <option value="general">通用测试标准</option>
+                    <option value="gaode">高德导航测试标准</option>
+                </select>
+                <div class="mode-hint" id="modeHint"></div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧评估面板 -->
+            <div class="assessment-panel">
+                <div class="input-section">
+                    <label for="testCaseName">测试用例名称：</label>
+                    <input type="text" id="testCaseName" placeholder="例如：搜索无结果提醒" value="">
+                </div>
+                <!-- 评估维度区域将由app.js动态生成 -->
+                <div id="dimensionsContainer"></div>
+
+                <div class="quick-templates">
+                    <h3>快速模板</h3>
+                    <div class="template-buttons" id="templateButtons">
+                        <!-- 模板按钮将由app.js动态生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧结果面板 -->
+            <div class="result-panel">
+                <h2>评定结果</h2>
+                <div class="result-box">
+                    <div id="levelBadge" class="level-badge">P1</div>
+                    <div class="level-description" id="levelDescription"></div>
+                    <div class="test-scenario" id="testScenario"></div>
+                    <!-- 当前模式比例提示 -->
+                    <div class="ratio-hint" id="ratioHint"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="saveCase">💾 保存此用例评定</button>
+                    <button id="clearAll">🔄 清空当前选择</button>
+                </div>
+
+                <div class="case-list">
+                    <h3>已评定用例列表 <small>(仅本次会话)</small></h3>
+                    <div id="caseListContainer">
+                        <p class="empty-hint">暂无评定记录，开始评定并保存后会显示在这里。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚说明 -->
+        <footer>
+            <div class="footer-note">
+                <p><strong>工具说明：</strong> 本工具提供两种评定标准模式。“通用测试标准”适用于大多数软件测试场景；“高德导航测试标准”则严格遵循其官方用例优先级定义。请根据您的项目背景选择合适模式。</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
